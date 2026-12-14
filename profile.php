@@ -72,15 +72,16 @@ if (!$user) {
     .avatar {
       width: 80px;
       height: 80px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 32px;
-      font-weight: bold;
       margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
   </style>
 </head>
@@ -88,7 +89,7 @@ if (!$user) {
   <div class="container">
     <div class="card">
       <div class="avatar">
-        <?= strtoupper(substr($user['fullname'], 0, 1)) ?>
+        <img src="assets/images/profile-photo.jpeg" alt="Profile photo">
       </div>
 
       <h1>Welcome, <?= htmlspecialchars($user['fullname']) ?>!</h1>
