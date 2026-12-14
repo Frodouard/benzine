@@ -83,14 +83,27 @@ if (!$user) {
       object-fit: cover;
       display: block;
     }
+    .upload-form { margin-bottom: 20px; }
+    .upload-form input[type="file"] {
+      display: block;
+      max-width: 100%;
+      margin: 8px 0;
+    }
+    .upload-form button { padding: 10px 16px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
       <div class="avatar">
-        <img src="assets/images/profile-photo.jpeg" alt="Profile photo">
+        <img id="profileImage" src="<?= htmlspecialchars($user['profile_photo'] ?: 'assets/images/profile-photo.jpeg') ?>" alt="Profile photo">
       </div>
+
+      <form id="profilePhotoForm" class="upload-form" enctype="multipart/form-data">
+        <label for="profile_photo">Change profile picture</label>
+        <input type="file" id="profile_photo" name="profile_photo" accept="image/jpeg,image/png,image/webp" required>
+        <button type="submit" class="btn btn-primary">Upload picture</button>
+      </form>
 
       <h1>Welcome, <?= htmlspecialchars($user['fullname']) ?>!</h1>
       <p class="subtitle">This is your profile page</p>
@@ -125,6 +138,34 @@ if (!$user) {
   </div>
 
   <script>
+    const profilePhotoForm = document.getElementById('profilePhotoForm');
+
+    profilePhotoForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = profilePhotoForm.querySelector('button');
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch('upload_profile_picture.php', {
+          method: 'POST',
+          body: new FormData(profilePhotoForm)
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('profileImage').src = data.path + '?v=' + Date.now();
+          alert(data.message);
+          profilePhotoForm.reset();
+        } else {
+          alert(data.message || 'Upload failed');
+        }
+      } catch (error) {
+        alert('Could not upload the picture');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
     async function deleteAccount() {
       if (!confirm('Are you sure you want to delete your account? This cannot be undone.')) {
         return;
