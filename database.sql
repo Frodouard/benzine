@@ -1,17 +1,12 @@
-CREATE DATABASE IF NOT EXISTS registration_db
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-USE registration_db;
-
 CREATE TABLE IF NOT EXISTS users (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     fullname VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    phone VARCHAR(30) DEFAULT NULL,
-    gender VARCHAR(20) DEFAULT NULL,
-    profile_photo VARCHAR(255) DEFAULT NULL,
-    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+    phone VARCHAR(30),
+    gender VARCHAR(20),
+    profile_photo VARCHAR(255),
+    registered_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
 

@@ -3,21 +3,30 @@ ini_set('session.cookie_httponly', '1');
 ini_set('session.cookie_samesite', 'Lax');
 session_start();
 
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_NAME = 'registration_db';
+$DB_FILE = __DIR__ . DIRECTORY_SEPARATOR . 'registration.sqlite';
 
 function getDB() {
-    global $DB_HOST, $DB_USER, $DB_PASS, $DB_NAME;
+    global $DB_FILE;
     static $pdo = null;
 
     if ($pdo === null) {
-        $pdo = new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4", $DB_USER, $DB_PASS, [
+        $pdo = new PDO('sqlite:' . $DB_FILE, null, null, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
+
+        $pdo->exec("CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            fullname VARCHAR(100) NOT NULL,
+            username VARCHAR(50) NOT NULL UNIQUE,
+            email VARCHAR(150) NOT NULL UNIQUE,
+            password VARCHAR(255) NOT NULL,
+            phone VARCHAR(30),
+            gender VARCHAR(20),
+            profile_photo VARCHAR(255),
+            registered_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
     }
 
     return $pdo;
